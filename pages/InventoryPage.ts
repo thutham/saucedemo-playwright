@@ -18,8 +18,14 @@ export class InventoryPage extends BasePage {
   addToCartButton(productName: string): Locator {
     return this.page.getByTestId(`add-to-cart-${this.toSlug(productName)}`);
   }
+  removeToCartButton(productName: string): Locator {
+    return this.page.getByTestId(`remove-${this.toSlug(productName)}`);
+  }
 
   async addToCart(productName: string): Promise<void> {
     await this.addToCartButton(productName).click();
+  }
+  async removeFromCart(productName:string):Promise<void> {
+    await this.removeToCartButton(productName).click();
   }
 }
