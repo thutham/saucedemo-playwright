@@ -22,10 +22,20 @@ export class BasePage {
   get cartBadge(): Locator {
     return this.page.getByTestId("shopping-cart-badge");
   }
-
+  get hamburgerMenuBtn(): Locator{
+    return this.page.getByRole("button", { name: "Open Menu" });
+  }
+  get logoutBtn(): Locator{
+    return this.page.getByTestId("logout-sidebar-link");
+  }
   async goToCart(): Promise<void> {
     await this.page.getByTestId("shopping-cart-link").click();
     await this.page.waitForURL(/cart\.html/);
+  }
+  async logout(): Promise<void>{
+    await this.hamburgerMenuBtn.click();
+    await this.logoutBtn.click();
+    await this.page.getByTestId("login-button").waitFor();
   }
     /**
    * Converts a product name into the suffix used in its data-test attribute.
