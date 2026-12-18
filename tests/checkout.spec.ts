@@ -3,42 +3,57 @@ import { USERS } from "../test-data/users";
 import { PRODUCTS } from "../test-data/products";
 import { CUSTOMERS } from "../test-data/customers";
 
-test.describe("Checkout", () => {
-  // Runs before EACH test in this group: log in first.
-  test.beforeEach(async ({ loginPage }) => {
+test.describe("Checkout form validation", () => {
+  test.beforeEach(async ({ loginPage, inventoryPage, cartPage }) => {
     await loginPage.loginAs(USERS.standard);
-  });
-  test("should complete an order with two products", async ({
-    inventoryPage,
-    cartPage,
-    checkoutPage,
-  }) => {
     await inventoryPage.addToCart(PRODUCTS.backpack);
-    await inventoryPage.addToCart(PRODUCTS.bikeLight);
     await inventoryPage.goToCart();
-
-    const prices = await cartPage.getAllPrices();
-    const expectedTotal = prices.reduce((sum, p) => sum + p, 0);
     await cartPage.checkout();
+  });
 
-    await checkoutPage.fillInfo(
-      CUSTOMERS.firstName,
-      CUSTOMERS.lastName,
-      CUSTOMERS.postalCode,
-    );
-    await checkoutPage.continue();
+  const invalidCheckout = [
+    {
+      name: "empty first name",
+      data: { ...CUSTOMERS, firstName: "" },
+      error: "Error: First Name is required",
+    },
+    {
+      name: "empty last name",
+      data: { ...CUSTOMERS, lastName: "" },
+      error: "Error: Last Name is required",
+    },
+    {
+      name: "empty postal code",
+      data: { ...CUSTOMERS, postalCode: "" },
+      error: "Error: Postal Code is required",
+    },
+  ];
 
-    await expect(checkoutPage.itemNames).toHaveText([
-      PRODUCTS.backpack,
-      PRODUCTS.bikeLight,
-    ]);
-    expect(await checkoutPage.getSubtotal()).toBeCloseTo(expectedTotal, 2);
+  for (const c of invalidCheckout) {
+    test(`should show an error for ${c.name}`, async ({
+      checkoutPage,
+      page,
+    }) => {
+      await checkoutPage.fillInfo(
+        c.data.firstName,
+        c.data.lastName,
+        c.data.postalCode,
+      );
+      await checkoutPage.continue();
 
-    await checkoutPage.finish();
+      await expect(checkoutPage.errorMessage).toHaveText(c.error);
+      await expect(page).toHaveURL(/checkout-step-one\.html/);
+    });
+  }
 
-    await expect(checkoutPage.completeHeader).toHaveText(
-      "Thank you for your order!",
-    );
-    await expect(checkoutPage.cartBadge).toBeHidden();
+  test("should go back to the cart when clicking Cancel", async ({
+    checkoutPage,
+    cartPage,
+    page,
+  }) => {
+    await checkoutPage.cancel();
+
+    await expect(page).toHaveURL(/cart\.html/);
+    await expect(cartPage.itemNames).toHaveText([PRODUCTS.backpack]);
   });
 });

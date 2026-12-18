@@ -50,7 +50,10 @@ export class CheckoutPage extends BasePage {
   async finish(): Promise<void> {
     await this.finishBtn.click();
   }
-  async getAllNames(): Promise<string[]>{
+  async cancel(): Promise<void> {
+    await this.cancelBtn.click();
+  }
+  async getAllNames(): Promise<string[]> {
     return this.itemNames.allTextContents();
   }
   async getSubtotal(): Promise<number> {
