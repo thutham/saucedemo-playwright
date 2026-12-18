@@ -25,5 +25,15 @@ export class BasePage {
 
   async goToCart(): Promise<void> {
     await this.page.getByTestId("shopping-cart-link").click();
+    await this.page.waitForURL(/cart\.html/);
   }
+    /**
+   * Converts a product name into the suffix used in its data-test attribute.
+   *   "Sauce Labs Backpack"     → "sauce-labs-backpack"
+   *   "Sauce Labs Bolt T-Shirt" → "sauce-labs-bolt-t-shirt"
+   */
+  protected toSlug(productName: string): string {
+    return productName.toLowerCase().replace(/\s+/g, "-");
+  }
+
 }

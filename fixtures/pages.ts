@@ -1,17 +1,22 @@
 import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { InventoryPage } from "../pages/InventoryPage";
+import { CartPage } from "../pages/CartPage";
+import {CheckoutPage} from "../pages/CheckoutPage";
+
 
 /**
- * Fixture: test chỉ cần ghi tên ở tham số, ví dụ
+ * Fixtures: a test just names what it needs in its parameters, e.g.
  *   test("...", async ({ loginPage, inventoryPage }) => { ... })
- * Playwright tự tạo object MỚI cho từng test (mỗi test một trình duyệt sạch).
+ * Playwright creates NEW objects for every test (a clean browser per test).
  *
- * Khi tạo Page Object mới (ví dụ CartPage), nhớ thêm vào đây.
+ * When you add a new page object (e.g. CartPage), register it here.
  */
 type Pages = {
   loginPage: LoginPage;
   inventoryPage: InventoryPage;
+  cartPage: CartPage;
+  checkoutPage: CheckoutPage;
 };
 
 export const test = base.extend<Pages>({
@@ -20,6 +25,12 @@ export const test = base.extend<Pages>({
   },
   inventoryPage: async ({ page }, use) => {
     await use(new InventoryPage(page));
+  },
+  cartPage: async ({ page }, use) => {
+    await use(new CartPage(page));
+  },
+  checkoutPage: async ({ page }, use) => {
+    await use(new CheckoutPage(page));
   },
 });
 
