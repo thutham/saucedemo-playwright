@@ -22,35 +22,34 @@ test.describe("Login", () => {
       "Epic sadface: Sorry, this user has been locked out.",
     );
   });
-});
-const invalidLogins = [
-  {
-    name: "empty username",
-    username: "",
-    password: PASSWORD,
-    error: "Epic sadface: Username is required",
-  },
-  {
-    name: "empty password",
-    username: USERS.standard,
-    password: "",
-    error: "Epic sadface: Password is required",
-  },
-  {
-    name: "invalid password",
-    username: USERS.standard,
-    password: "abc",
-    error:
-      "Epic sadface: Username and password do not match any user in this service",
-  },
-];
+  const invalidLogins = [
+    {
+      name: "empty username",
+      username: "",
+      password: PASSWORD,
+      error: "Epic sadface: Username is required",
+    },
+    {
+      name: "empty password",
+      username: USERS.standard,
+      password: "",
+      error: "Epic sadface: Password is required",
+    },
+    {
+      name: "invalid password",
+      username: USERS.standard,
+      password: "abc",
+      error:
+        "Epic sadface: Username and password do not match any user in this service",
+    },
+  ];
 
-for (const c of invalidLogins) {
-  test(`should show an error for ${c.name}`, async ({ loginPage, page }) => {
-    // ... dùng c.username, c.password, c.error
-    await loginPage.open();
-    await loginPage.login(c.username, c.password);
-    await expect(loginPage.errorMessage).toHaveText(c.error);
-    await expect(page).not.toHaveURL(/inventory\.html/);
-  });
-}
+  for (const c of invalidLogins) {
+    test(`should show an error for ${c.name}`, async ({ loginPage, page }) => {
+      await loginPage.open();
+      await loginPage.login(c.username, c.password);
+      await expect(loginPage.errorMessage).toHaveText(c.error);
+      await expect(page).not.toHaveURL(/inventory\.html/);
+    });
+  }
+});
