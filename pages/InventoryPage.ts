@@ -7,10 +7,10 @@ export class InventoryPage extends BasePage {
   }
 
   /**
-   * Đổi tên sản phẩm thành phần đuôi của data-test.
-   *   "Sauce Labs Backpack"     → "sauce-labs-backpack"
-   *   "Sauce Labs Bolt T-Shirt" → "sauce-labs-bolt-t-shirt"
-   */
+ * Converts a product name into the suffix used in its data-test attribute.
+ *   "Sauce Labs Backpack"     → "sauce-labs-backpack"
+ *   "Sauce Labs Bolt T-Shirt" → "sauce-labs-bolt-t-shirt"
+ */
   protected toSlug(productName: string): string {
     return productName.toLowerCase().replace(/\s+/g, "-");
   }

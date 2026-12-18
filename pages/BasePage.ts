@@ -1,8 +1,9 @@
 import type { Locator, Page } from "@playwright/test";
 
 /**
- * Lớp cha của mọi trang. Chứa những thứ trang nào cũng có:
- * hàm open() và phần header (giỏ hàng, menu).
+ * Base class for all page objects.
+ * Holds what every page shares: the open() method
+ * and the header (shopping cart, menu).
  */
 export class BasePage {
   constructor(

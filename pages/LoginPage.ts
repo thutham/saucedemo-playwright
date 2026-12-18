@@ -2,7 +2,7 @@ import type { Locator, Page } from "@playwright/test";
 import { BasePage } from "./BasePage";
 import { PASSWORD } from "../test-data/users";
 
-/** Trang đăng nhập. Đọc file này làm mẫu khi tạo Page Object mới. */
+/** Login page. Use this file as a reference when creating new page objects. */
 export class LoginPage extends BasePage {
   constructor(page: Page) {
     super(page, "/");

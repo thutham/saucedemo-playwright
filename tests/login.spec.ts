@@ -1,8 +1,12 @@
 import { test, expect } from "../fixtures/pages";
 import { PASSWORD, USERS } from "../test-data/users";
 
-test.describe("Đăng nhập", () => {
-  test("đăng nhập thành công với standard_user", async ({ loginPage, inventoryPage, page }) => {
+test.describe("Login", () => {
+  test("should log in successfully with standard_user", async ({
+    loginPage,
+    inventoryPage,
+    page,
+  }) => {
     await loginPage.open();
     await loginPage.login(USERS.standard, PASSWORD);
 
@@ -10,7 +14,7 @@ test.describe("Đăng nhập", () => {
     await expect(inventoryPage.title).toHaveText("Products");
   });
 
-  test("user bị khóa không đăng nhập được", async ({ loginPage }) => {
+  test("should show an error for a locked-out user", async ({ loginPage }) => {
     await loginPage.open();
     await loginPage.login(USERS.lockedOut, PASSWORD);
 
@@ -19,3 +23,34 @@ test.describe("Đăng nhập", () => {
     );
   });
 });
+const invalidLogins = [
+  {
+    name: "empty username",
+    username: "",
+    password: PASSWORD,
+    error: "Epic sadface: Username is required",
+  },
+  {
+    name: "empty password",
+    username: USERS.standard,
+    password: "",
+    error: "Epic sadface: Password is required",
+  },
+  {
+    name: "invalid password",
+    username: USERS.standard,
+    password: "abc",
+    error:
+      "Epic sadface: Username and password do not match any user in this service",
+  },
+];
+
+for (const c of invalidLogins) {
+  test(`should show an error for ${c.name}`, async ({ loginPage, page }) => {
+    // ... dùng c.username, c.password, c.error
+    await loginPage.open();
+    await loginPage.login(c.username, c.password);
+    await expect(loginPage.errorMessage).toHaveText(c.error);
+    await expect(page).not.toHaveURL(/inventory\.html/);
+  });
+}
