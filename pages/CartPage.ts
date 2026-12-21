@@ -17,7 +17,7 @@ export class CartPage extends BasePage {
   get checkoutBtn(): Locator {
     return this.page.getByTestId("checkout");
   }
-  async getAllNames(): Promise<string[]> {
+async getAllNames(): Promise<string[]>{
     return this.itemNames.allTextContents();
   }
   async removeFromCart(productName: string): Promise<void> {
@@ -29,15 +29,12 @@ export class CartPage extends BasePage {
   async checkout(): Promise<void> {
     await this.checkoutBtn.click();
   }
-  get productPrices(): Locator {
+  get productPrices(): Locator{
     return this.page.getByTestId("inventory-item-price");
   }
   async getAllPrices(): Promise<number[]> {
-    const texts = await this.productPrices.allTextContents();
-    return texts.map((t) => Number(t.replace("$", "")));
-  }
-  async getTotal(): Promise<number> {
-    const prices = await this.getAllPrices();
-    return prices.reduce((sum, price) => sum + price, 0);
-  }
+  const texts = await this.productPrices.allTextContents();
+  return texts.map((t) => Number(t.replace("$", "")));
+}
+
 }
