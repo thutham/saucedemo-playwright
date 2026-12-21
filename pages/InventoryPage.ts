@@ -45,7 +45,7 @@ export class InventoryPage extends BasePage {
   // URL changes before React re-renders: wait for a detail-only element
   await this.page.getByTestId("back-to-products").waitFor();
 }
-  async getPriceOf(name: string): Promise<Number> {
+  async getPriceOf(name: string): Promise<number> {
     const item = this.page
       .getByTestId("inventory-item")
       .filter({ hasText: name });
