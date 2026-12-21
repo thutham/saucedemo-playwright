@@ -12,7 +12,6 @@ export async function createBooking(request: APIRequestContext): Promise<number>
 
 // Log in as admin and return the token
 export async function getToken(request: APIRequestContext): Promise<string> {
-  // TODO: POST /auth with RB_USERNAME / RB_PASSWORD, return body.token
    const response = await request.post("/auth", {
     data: { username: RB_USERNAME, password: RB_PASSWORD },
   });

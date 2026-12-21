@@ -53,7 +53,6 @@ test("should update a booking with no a token", async ({ request }) => {
 
   const response = await request.put(`/booking/${bookingId}`, {
     data: updated,
-    headers: { Cookie: `token=""` },
   });
 
   expect(response.status()).toBe(403);
