@@ -54,7 +54,7 @@ test.describe("Product Detail", () => {
     await expect(inventoryPage.cartBadge).toBeHidden();
     await expect(productDetailPage.addToCartBtn).toBeVisible();
   });
-  test(`should back to products`, async ({
+  test(`should go back to Products page`, async ({
     inventoryPage,
     productDetailPage,
     page,
