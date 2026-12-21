@@ -4,17 +4,17 @@ import { PASSWORD, USERS } from "../test-data/users";
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe("Login", () => {
-  test("should log in successfully with standard_user", async ({
-    loginPage,
-    inventoryPage,
-    page,
-  }) => {
-    await loginPage.open();
-    await loginPage.login(USERS.standard, PASSWORD);
+  test(
+    "should log in successfully with standard_user",
+    { tag: "@smoke" },
+    async ({ loginPage, inventoryPage, page }) => {
+      await loginPage.open();
+      await loginPage.login(USERS.standard, PASSWORD);
 
-    await expect(page).toHaveURL(/inventory\.html/);
-    await expect(inventoryPage.title).toHaveText("Products");
-  });
+      await expect(page).toHaveURL(/inventory\.html/);
+      await expect(inventoryPage.title).toHaveText("Products");
+    },
+  );
 
   test("should show an error for a locked-out user", async ({ loginPage }) => {
     await loginPage.open();

@@ -26,7 +26,7 @@ test.describe("Product Detail", () => {
       expect(await productDetailPage.getPrice()).toBe(itemPrice);
     });
   }
-  test(`should add correct product to cart from detail page`, async ({
+  test(`should add correct product to cart from detail page`, { tag: "@smoke" }, async ({
     inventoryPage,
     productDetailPage,
   }) => {
