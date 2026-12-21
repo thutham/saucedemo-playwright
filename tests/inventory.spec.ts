@@ -2,7 +2,7 @@ import { test, expect } from "../fixtures/pages";
 import { PRODUCTS } from "../test-data/products";
 
 test.describe("Products", () => {
-  // Runs before EACH test in this group: log in first.
+   // Already logged in via storageState (see auth.setup.ts): just open the page.
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.open();
   });
