@@ -1,3 +1,4 @@
+import "dotenv/config"; // load variables from .env into process.env
 import { defineConfig, devices } from "@playwright/test";
 import { AUTH_FILE } from "./test-data/auth";
 

@@ -23,6 +23,8 @@ jobs:
         run: npm run typecheck
       - name: Run tests
         run: npx playwright test
+        env:
+          SAUCE_PASSWORD: ${{ secrets.SAUCE_PASSWORD }}
       - name: Upload HTML report
         uses: actions/upload-artifact@v5
         if: ${{ !cancelled() }}
