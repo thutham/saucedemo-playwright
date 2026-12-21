@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures/pages";
 import { USERS } from "../test-data/users";
+
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe("Auth", () => {

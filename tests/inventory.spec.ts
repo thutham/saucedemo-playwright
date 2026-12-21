@@ -2,7 +2,7 @@ import { test, expect } from "../fixtures/pages";
 import { PRODUCTS } from "../test-data/products";
 
 test.describe("Products", () => {
-   // Already logged in via storageState (see auth.setup.ts): just open the page.
+  // Already logged in via storageState (see auth.setup.ts): just open the page.
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.open();
   });
@@ -34,7 +34,9 @@ test.describe("Products", () => {
     await inventoryPage.removeFromCart(PRODUCTS.backpack);
 
     await expect(inventoryPage.cartBadge).toHaveText("1");
-    await expect(inventoryPage.addToCartButton(PRODUCTS.backpack)).toBeVisible();
+    await expect(
+      inventoryPage.addToCartButton(PRODUCTS.backpack),
+    ).toBeVisible();
   });
 
   test("should hide cart badge after removing all products", async ({
@@ -46,6 +48,8 @@ test.describe("Products", () => {
     await inventoryPage.removeFromCart(PRODUCTS.backpack);
 
     await expect(inventoryPage.cartBadge).toBeHidden();
-    await expect(inventoryPage.addToCartButton(PRODUCTS.backpack)).toBeVisible();
+    await expect(
+      inventoryPage.addToCartButton(PRODUCTS.backpack),
+    ).toBeVisible();
   });
 });

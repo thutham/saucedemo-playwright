@@ -2,7 +2,7 @@ import { test, expect } from "../fixtures/pages";
 import { PRODUCTS } from "../test-data/products";
 
 test.describe("Cart", () => {
-    // Already logged in via storageState (see auth.setup.ts): just open the page.
+  // Already logged in via storageState (see auth.setup.ts): just open the page.
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.open();
   });
@@ -14,7 +14,7 @@ test.describe("Cart", () => {
     await inventoryPage.addToCart(PRODUCTS.backpack);
     await inventoryPage.addToCart(PRODUCTS.bikeLight);
     await expect(inventoryPage.cartBadge).toHaveText("2");
-    await cartPage.open();
+    await inventoryPage.goToCart();
     const productNames = await cartPage.getAllNames();
     expect(productNames).toEqual([PRODUCTS.backpack, PRODUCTS.bikeLight]);
   });
