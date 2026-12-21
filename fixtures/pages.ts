@@ -2,8 +2,8 @@ import { test as base, expect } from "@playwright/test";
 import { LoginPage } from "../pages/LoginPage";
 import { InventoryPage } from "../pages/InventoryPage";
 import { CartPage } from "../pages/CartPage";
-import {CheckoutPage} from "../pages/CheckoutPage";
-
+import { CheckoutPage } from "../pages/CheckoutPage";
+import { ProductDetailPage } from "../pages/ProductDetailPage";
 
 /**
  * Fixtures: a test just names what it needs in its parameters, e.g.
@@ -17,6 +17,7 @@ type Pages = {
   inventoryPage: InventoryPage;
   cartPage: CartPage;
   checkoutPage: CheckoutPage;
+  productDetailPage: ProductDetailPage;
 };
 
 export const test = base.extend<Pages>({
@@ -31,6 +32,9 @@ export const test = base.extend<Pages>({
   },
   checkoutPage: async ({ page }, use) => {
     await use(new CheckoutPage(page));
+  },
+  productDetailPage: async ({ page }, use) => {
+    await use(new ProductDetailPage(page));
   },
 });
 

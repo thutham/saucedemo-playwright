@@ -16,10 +16,10 @@ export class InventoryPage extends BasePage {
   get sortDropdown(): Locator {
     return this.page.getByTestId("product-sort-container");
   }
-  get productNames(): Locator{
+  get productNames(): Locator {
     return this.page.getByTestId("inventory-item-name");
   }
-   get productPrices(): Locator{
+  get productPrices(): Locator {
     return this.page.getByTestId("inventory-item-price");
   }
 
@@ -29,14 +29,29 @@ export class InventoryPage extends BasePage {
   async removeFromCart(productName: string): Promise<void> {
     await this.removeFromCartBtn(productName).click();
   }
-   async sortBy(option: SortOption): Promise<void> {
+  async sortBy(option: SortOption): Promise<void> {
     await this.sortDropdown.selectOption(option);
   }
-  async getAllNames(): Promise<string[]>{
+  async getAllNames(): Promise<string[]> {
     return this.productNames.allTextContents();
   }
   async getAllPrices(): Promise<number[]> {
-  const texts = await this.productPrices.allTextContents();
-  return texts.map((t) => Number(t.replace("$", "")));
+    const texts = await this.productPrices.allTextContents();
+    return texts.map((t) => Number(t.replace("$", "")));
+  }
+  async openProduct(productName: string): Promise<void> {
+  await this.productNames.filter({ hasText: productName }).click();
+  await this.page.waitForURL(/inventory-item\.html\?id=\d+/);
+  // URL changes before React re-renders: wait for a detail-only element
+  await this.page.getByTestId("back-to-products").waitFor();
 }
+  async getPriceOf(name: string): Promise<Number> {
+    const item = this.page
+      .getByTestId("inventory-item")
+      .filter({ hasText: name });
+    const priceText = await item
+      .getByTestId("inventory-item-price")
+      .innerText();
+    return Number(priceText.replace("$", ""));
+  }
 }
