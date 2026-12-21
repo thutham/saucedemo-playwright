@@ -30,7 +30,7 @@ test.describe("Product Detail", () => {
     inventoryPage,
     productDetailPage,
   }) => {
-    // 1. Read the price on the Products page
+    // 1. Open the product detail page
     await inventoryPage.openProduct(PRODUCTS.backpack);
 
     await expect(productDetailPage.productName).toHaveText(PRODUCTS.backpack);
