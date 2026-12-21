@@ -3,7 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
-  retries: 0,
+    forbidOnly: !!process.env.CI,       // quên để test.only thì CI báo lỗi
+  retries: process.env.CI ? 1 : 0,    // CI cho chạy lại 1 lần nếu fail
   reporter: [["list"], ["html", { open: "never" }]],
 
   use: {
