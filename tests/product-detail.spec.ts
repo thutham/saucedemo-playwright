@@ -39,7 +39,7 @@ test.describe("Product Detail", () => {
 
     await expect(productDetailPage.removeFromCartBtn).toBeVisible();
   });
-  test(`should remove correct product to cart from detail page`, async ({
+  test(`should remove product from cart on detail page`, async ({
     inventoryPage,
     productDetailPage,
   }) => {
