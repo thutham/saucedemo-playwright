@@ -4,7 +4,7 @@ import { USERS } from "../test-data/users";
 test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe("Auth", () => {
-  test("should log out and return to the login page", async ({
+  test("should log out and return to the login page", { tag: "@smoke" }, async ({
     loginPage,
     inventoryPage,
   }) => {

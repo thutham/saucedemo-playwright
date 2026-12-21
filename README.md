@@ -6,14 +6,16 @@ Bộ test tự động cho web bán hàng https://www.saucedemo.com, viết bằ
 
 ```bash
 npm install
-npx playwright install chromium
+npx playwright install chromium firefox
 ```
 
 ## Chạy test
 
 | Lệnh | Làm gì |
 |---|---|
-| `npm test` | Chạy tất cả test |
+| `npm test` | Chạy tất cả test (Chromium + Firefox) |
+| `npm run test:smoke` | Chỉ chạy bộ smoke (test có tag `@smoke`), dùng trước khi push |
+| `npm run test:chromium` | Chạy tất cả test, chỉ trên Chromium (nhanh hơn) |
 | `npx playwright test tests/login.spec.ts` | Chạy 1 file |
 | `npx playwright test -g "bị khóa"` | Chạy test có tên chứa chữ "bị khóa" |
 | `npm run test:headed` | Chạy và **hiện** trình duyệt |
