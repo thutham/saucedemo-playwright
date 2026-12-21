@@ -2,7 +2,7 @@ import { test, expect } from "../fixtures/pages";
 import { PRODUCTS } from "../test-data/products";
 import { CUSTOMERS } from "../test-data/customers";
 
-test.describe("Checkout form validation", { tag: "@smoke" }, () => {
+test.describe("Checkout form validation", () => {
   test.beforeEach(async ({ inventoryPage, cartPage }) => {
     await inventoryPage.open();
     await inventoryPage.addToCart(PRODUCTS.backpack);

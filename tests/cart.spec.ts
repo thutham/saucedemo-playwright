@@ -1,13 +1,13 @@
 import { test, expect } from "../fixtures/pages";
 import { PRODUCTS } from "../test-data/products";
 
-test.describe("Cart", { tag: ["@smoke", "@cart"] }, () => {
+test.describe("Cart", () => {
   // Already logged in via storageState (see auth.setup.ts): just open the page.
   test.beforeEach(async ({ inventoryPage }) => {
     await inventoryPage.open();
   });
 
-  test("should show the added products in the cart", async ({
+  test("should show the added products in the cart", { tag: "@smoke" },async ({
     inventoryPage,
     cartPage,
   }) => {
