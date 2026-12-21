@@ -1,11 +1,10 @@
 import { test, expect } from "../fixtures/pages";
-import { USERS } from "../test-data/users";
 import { PRODUCTS } from "../test-data/products";
 
 test.describe("Cart", () => {
   // Runs before EACH test in this group: log in first.
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.loginAs(USERS.standard);
+  test.beforeEach(async ({ inventoryPage }) => {
+    await inventoryPage.open();
   });
 
   test("should show the added products in the cart", async ({

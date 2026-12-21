@@ -16,5 +16,15 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
 
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+    projects: [
+    { name: "setup", testMatch: /.*\.setup\.ts/ },
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        storageState: "playwright/.auth/standard-user.json",
+      },
+      dependencies: ["setup"],
+    },
+  ],
 });

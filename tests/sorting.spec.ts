@@ -1,10 +1,8 @@
 import { test, expect } from "../fixtures/pages";
-import { USERS } from "../test-data/users";
 
 test.describe("Sorting", () => {
-  // Runs before EACH test in this group: log in first.
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.loginAs(USERS.standard);
+  test.beforeEach(async ({ inventoryPage }) => {
+    await inventoryPage.open();
   });
 
   test("should sort products by name from A to Z by default", async ({
