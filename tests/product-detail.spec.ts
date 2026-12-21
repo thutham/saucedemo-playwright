@@ -68,7 +68,7 @@ test.describe("Product Detail", () => {
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(inventoryPage.title).toHaveText("Products");
   });
-  test(`openById`, async ({ inventoryPage, productDetailPage, page }) => {
+  test(`should open product detail directly by id`, async ({ productDetailPage }) => {
     // 1. Open the product detail page
     await productDetailPage.openById(4);
 
