@@ -1,11 +1,10 @@
 import { test, expect } from "../fixtures/pages";
-import { USERS } from "../test-data/users";
 import { PRODUCTS } from "../test-data/products";
 
 test.describe("Products", () => {
-  // Runs before EACH test in this group: log in first.
-  test.beforeEach(async ({ loginPage }) => {
-    await loginPage.loginAs(USERS.standard);
+   // Already logged in via storageState (see auth.setup.ts): just open the page.
+  test.beforeEach(async ({ inventoryPage }) => {
+    await inventoryPage.open();
   });
 
   test("should show cart badge 1 after adding one product", async ({

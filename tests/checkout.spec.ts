@@ -1,11 +1,10 @@
 import { test, expect } from "../fixtures/pages";
-import { USERS } from "../test-data/users";
 import { PRODUCTS } from "../test-data/products";
 import { CUSTOMERS } from "../test-data/customers";
 
 test.describe("Checkout form validation", () => {
-  test.beforeEach(async ({ loginPage, inventoryPage, cartPage }) => {
-    await loginPage.loginAs(USERS.standard);
+  test.beforeEach(async ({ inventoryPage, cartPage }) => {
+    await inventoryPage.open();
     await inventoryPage.addToCart(PRODUCTS.backpack);
     await inventoryPage.goToCart();
     await cartPage.checkout();

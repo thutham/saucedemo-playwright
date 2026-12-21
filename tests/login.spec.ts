@@ -1,5 +1,6 @@
 import { test, expect } from "../fixtures/pages";
 import { PASSWORD, USERS } from "../test-data/users";
+test.use({ storageState: { cookies: [], origins: [] } });
 
 test.describe("Login", () => {
   test("should log in successfully with standard_user", async ({
