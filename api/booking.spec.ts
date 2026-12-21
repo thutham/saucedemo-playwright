@@ -48,7 +48,6 @@ test("should update a booking with a token", async ({ request }) => {
 });
 test("should return 403 when updating without a token", async ({ request }) => {
   const bookingId = await createBooking(request);
-  //   const token = await getToken(request);
   const updated = { ...BOOKING, firstname: "Test" };
 
   const response = await request.put(`/booking/${bookingId}`, {
