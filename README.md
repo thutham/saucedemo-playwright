@@ -16,23 +16,25 @@ Mở file `.env` vừa tạo và điền mật khẩu:
 
 ```
 SAUCE_PASSWORD=secret_sauce
+RB_USERNAME=admin
+RB_PASSWORD=password123
 ```
 
 File `.env` chứa bí mật nên **không commit** (đã có trong `.gitignore`). Trên CI, mật khẩu lấy từ GitHub Secrets.
 
 ## Chạy test
 
-| Lệnh | Làm gì |
-|---|---|
-| `npm test` | Chạy tất cả test (Chromium + Firefox) |
-| `npm run test:smoke` | Chỉ chạy bộ smoke (test có tag `@smoke`), dùng trước khi push |
-| `npm run test:chromium` | Chạy tất cả test, chỉ trên Chromium (nhanh hơn) |
-| `npx playwright test tests/login.spec.ts` | Chạy 1 file |
-| `npx playwright test -g "locked-out"` | Chạy test có tên chứa chữ "locked-out" |
-| `npm run test:headed` | Chạy và **hiện** trình duyệt |
-| `npm run test:ui` | Mở UI mode (xem từng bước, rất nên dùng khi debug) |
-| `npm run report` | Mở báo cáo HTML của lần chạy gần nhất |
-| `npm run typecheck` | Kiểm tra lỗi TypeScript |
+| Lệnh                                      | Làm gì                                                        |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| `npm test`                                | Chạy tất cả test (Chromium + Firefox)                         |
+| `npm run test:smoke`                      | Chỉ chạy bộ smoke (test có tag `@smoke`), dùng trước khi push |
+| `npm run test:chromium`                   | Chạy tất cả test, chỉ trên Chromium (nhanh hơn)               |
+| `npx playwright test tests/login.spec.ts` | Chạy 1 file                                                   |
+| `npx playwright test -g "locked-out"`     | Chạy test có tên chứa chữ "locked-out"                        |
+| `npm run test:headed`                     | Chạy và **hiện** trình duyệt                                  |
+| `npm run test:ui`                         | Mở UI mode (xem từng bước, rất nên dùng khi debug)            |
+| `npm run report`                          | Mở báo cáo HTML của lần chạy gần nhất                         |
+| `npm run typecheck`                       | Kiểm tra lỗi TypeScript                                       |
 
 ## Cấu trúc thư mục
 
@@ -52,6 +54,8 @@ tests/              file test, đuôi .spec.ts
 bugs/               bug report
 tickets/            yêu cầu công việc (giống Jira)
 .github/            CI workflow + PR template
+api/                API test (restful-booker), không dùng Page Object
+  helper.ts           createBooking(), getToken() dùng chung cho các test
 ```
 
 ## Quy ước của team (bắt buộc)
