@@ -46,7 +46,7 @@ test("should update a booking with a token", async ({ request }) => {
   expect(response.status()).toBe(200);
   expect(await response.json()).toEqual(updated);
 });
-test("should update a booking with no a token", async ({ request }) => {
+test("should return 403 when updating without a token", async ({ request }) => {
   const bookingId = await createBooking(request);
   //   const token = await getToken(request);
   const updated = { ...BOOKING, firstname: "Test" };
