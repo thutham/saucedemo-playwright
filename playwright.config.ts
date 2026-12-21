@@ -1,16 +1,17 @@
 import { defineConfig, devices } from "@playwright/test";
+import { AUTH_FILE } from "./test-data/auth";
 
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
-  forbidOnly: !!process.env.CI, // quên để test.only thì CI báo lỗi
-  retries: process.env.CI ? 1 : 0, // CI cho chạy lại 1 lần nếu fail
+  forbidOnly: !!process.env.CI, // fail on CI if a test.only is left behind
+  retries: process.env.CI ? 1 : 0, // retry once on CI
   reporter: [["list"], ["html", { open: "never" }]],
 
   use: {
     baseURL: "https://www.saucedemo.com",
-    // saucedemo gắn thuộc tính data-test="..." lên phần tử.
-    // Dòng này giúp page.getByTestId("username") tìm theo data-test.
+    // saucedemo puts data-test="..." on elements.
+    // This makes page.getByTestId("username") look up data-test.
     testIdAttribute: "data-test",
     screenshot: "only-on-failure",
     trace: "retain-on-failure",
@@ -22,7 +23,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        storageState: "playwright/.auth/standard-user.json",
+        storageState: AUTH_FILE,
       },
       dependencies: ["setup"],
     },
