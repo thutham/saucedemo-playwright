@@ -1,6 +1,6 @@
 import { test as setup } from "../fixtures/pages";
 import { USERS } from "../test-data/users";
-import {AUTH_FILE} from "../test-data/auth"
+import {AUTH_FILE} from "../test-data/auth";
 
 setup("log in as standard_user", async ({ loginPage, page }) => {
   await loginPage.loginAs(USERS.standard);

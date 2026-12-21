@@ -4,6 +4,7 @@ import { CUSTOMERS } from "../test-data/customers";
 import { PRODUCTS } from "../test-data/products";
 
 test.use({ storageState: { cookies: [], origins: [] } });
+
 test.describe("Known bugs", () => {
   test(
     "problem_user should sort products by price from low to high",
