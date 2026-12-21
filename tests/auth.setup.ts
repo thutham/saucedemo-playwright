@@ -1,7 +1,6 @@
 import { test as setup } from "../fixtures/pages";
 import { USERS } from "../test-data/users";
-
-export const AUTH_FILE = "playwright/.auth/standard-user.json";
+import {AUTH_FILE} from "../test-data/auth"
 
 setup("log in as standard_user", async ({ loginPage, page }) => {
   await loginPage.loginAs(USERS.standard);
