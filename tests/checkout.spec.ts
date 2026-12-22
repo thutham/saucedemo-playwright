@@ -3,18 +3,22 @@ import { PRODUCTS, PRODUCT_IDS } from "../test-data/products";
 import { CUSTOMERS } from "../test-data/customers";
 
 test.describe("Checkout", () => {
-    test(
+  test(
     "should place an order successfully",
     { tag: "@smoke" },
     async ({ cartPage, checkoutPage }) => {
       // Step 1 returns the expected total, because step 3 needs it
-      const expectedTotal = await test.step("Seed cart and open it", async () => {
-        await cartPage.seedCart([PRODUCT_IDS.backpack, PRODUCT_IDS.bikeLight]);
-        await cartPage.open();
-        // Expected subtotal = sum of the prices shown in the cart (no hard-coded total)
-        const prices = await cartPage.getAllPrices();
-        return prices.reduce((sum, p) => sum + p, 0);
-      });
+      const expectedTotal =
+        await test.step("Seed cart and open it", async () => {
+          await cartPage.seedCart([
+            PRODUCT_IDS.backpack,
+            PRODUCT_IDS.bikeLight,
+          ]);
+          await cartPage.open();
+          // Expected subtotal = sum of the prices shown in the cart (no hard-coded total)
+          const prices = await cartPage.getAllPrices();
+          return prices.reduce((sum, p) => sum + p, 0);
+        });
 
       await test.step("Fill in customer info", async () => {
         await cartPage.checkout();
@@ -45,10 +49,10 @@ test.describe("Checkout", () => {
 });
 
 test.describe("Checkout form validation", () => {
-  test.beforeEach(async ({ inventoryPage, cartPage }) => {
-    await inventoryPage.open();
-    await inventoryPage.addToCart(PRODUCTS.backpack);
-    await inventoryPage.goToCart();
+  test.beforeEach(async ({ cartPage }) => {
+    // Setup only: put 1 product in the cart via localStorage, then go to checkout
+    await cartPage.seedCart([PRODUCT_IDS.backpack]);
+    await cartPage.open();
     await cartPage.checkout();
   });
 
