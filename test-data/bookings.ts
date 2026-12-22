@@ -1,3 +1,12 @@
+export interface Booking {
+  firstname: string;
+  lastname: string;
+  totalprice: number;
+  depositpaid: boolean;
+  bookingdates: { checkin: string; checkout: string };
+  additionalneeds?: string; // optional: API accepts a booking without it
+}
+
 export const BOOKING = {
   firstname: "Kate",
   lastname: "Nguyen",
