@@ -13,6 +13,25 @@ test("should return a token for valid credentials", async ({ request }) => {
   expect(typeof body.token).toBe("string");
   expect(body.token.length).toBeGreaterThan(0);
 });
+test(
+  "should return 401 for a wrong password",
+  {
+    annotation: {
+      type: "issue",
+      description: "BUG-004: POST /auth with wrong password returns 200",
+    },
+  },
+  async ({ request }) => {
+    test.fail(); // Known bug BUG-004. Remove this line when the bug is fixed.
+    const response = await request.post("/auth", {
+      data: { username: RB_USERNAME, password: "wrong_password" },
+    });
+
+    expect(response.status()).toBe(401);
+    const body = await response.json();
+    expect(body.token).toBeUndefined();
+  },
+);
 test("should create a booking", async ({ request }) => {
   const response = await request.post("/booking", { data: BOOKING });
 
