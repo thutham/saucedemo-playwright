@@ -17,7 +17,7 @@ export class CartPage extends BasePage {
   get checkoutBtn(): Locator {
     return this.page.getByTestId("checkout");
   }
-async getAllNames(): Promise<string[]>{
+  async getAllNames(): Promise<string[]> {
     return this.itemNames.allTextContents();
   }
   async removeFromCart(productName: string): Promise<void> {
@@ -29,12 +29,20 @@ async getAllNames(): Promise<string[]>{
   async checkout(): Promise<void> {
     await this.checkoutBtn.click();
   }
-  get productPrices(): Locator{
+  get productPrices(): Locator {
     return this.page.getByTestId("inventory-item-price");
   }
   async getAllPrices(): Promise<number[]> {
-  const texts = await this.productPrices.allTextContents();
-  return texts.map((t) => Number(t.replace("$", "")));
-}
-
+    const texts = await this.productPrices.allTextContents();
+    return texts.map((t) => Number(t.replace("$", "")));
+  }
+  async seedCart(productIds: number[]): Promise<void> {
+    await this.page.addInitScript(
+      (productIds) => {
+        // This code runs INSIDE the browser, not in Node
+        localStorage.setItem("cart-contents", JSON.stringify(productIds));
+      },
+      [4, 0],
+    );
+  }
 }
