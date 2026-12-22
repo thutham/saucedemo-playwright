@@ -1,16 +1,14 @@
 import { test, expect } from "../fixtures/pages";
-import { PRODUCTS } from "../test-data/products";
+import { PRODUCTS, PRODUCT_IDS } from "../test-data/products";
 import { CUSTOMERS } from "../test-data/customers";
 
 test.describe("Checkout", () => {
   test(
     "should place an order successfully",
     { tag: "@smoke" },
-    async ({ inventoryPage, cartPage, checkoutPage }) => {
-      await inventoryPage.open();
-      await inventoryPage.addToCart(PRODUCTS.backpack);
-      await inventoryPage.addToCart(PRODUCTS.bikeLight);
-      await inventoryPage.goToCart();
+    async ({ cartPage, checkoutPage }) => {
+      await cartPage.seedCart([PRODUCT_IDS.backpack, PRODUCT_IDS.bikeLight]);
+      await cartPage.open();
 
       // Expected subtotal = sum of the prices shown in the cart (no hard-coded total)
       const prices = await cartPage.getAllPrices();
@@ -40,10 +38,10 @@ test.describe("Checkout", () => {
 });
 
 test.describe("Checkout form validation", () => {
-  test.beforeEach(async ({ inventoryPage, cartPage }) => {
-    await inventoryPage.open();
-    await inventoryPage.addToCart(PRODUCTS.backpack);
-    await inventoryPage.goToCart();
+  test.beforeEach(async ({ cartPage }) => {
+    // Setup only: put 1 product in the cart via localStorage, then go to checkout
+    await cartPage.seedCart([PRODUCT_IDS.backpack]);
+    await cartPage.open();
     await cartPage.checkout();
   });
 

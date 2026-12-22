@@ -1,5 +1,5 @@
 import { test, expect } from "../fixtures/pages";
-import { PRODUCTS } from "../test-data/products";
+import { PRODUCTS, PRODUCT_IDS } from "../test-data/products";
 
 test.describe("Cart", () => {
   // Already logged in via storageState (see auth.setup.ts): just open the page.
@@ -23,10 +23,9 @@ test.describe("Cart", () => {
     inventoryPage,
     cartPage,
   }) => {
-    await inventoryPage.addToCart(PRODUCTS.backpack);
-    await inventoryPage.addToCart(PRODUCTS.bikeLight);
+    await cartPage.seedCart([PRODUCT_IDS.backpack, PRODUCT_IDS.bikeLight]);
+    await cartPage.open();
     await expect(inventoryPage.cartBadge).toHaveText("2");
-    await inventoryPage.goToCart();
     await cartPage.removeFromCart(PRODUCTS.backpack);
     const productNames = await cartPage.getAllNames();
     await expect(inventoryPage.cartBadge).toHaveText("1");
