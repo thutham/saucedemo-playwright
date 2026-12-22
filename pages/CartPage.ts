@@ -36,13 +36,15 @@ export class CartPage extends BasePage {
     const texts = await this.productPrices.allTextContents();
     return texts.map((t) => Number(t.replace("$", "")));
   }
+  async getTotal(): Promise<number> {
+    const prices = await this.getAllPrices();
+    return prices.reduce((sum, price) => sum + price, 0);
+  }
+  // Put products into the cart via localStorage (skips clicking "Add to cart")
   async seedCart(productIds: number[]): Promise<void> {
-    await this.page.addInitScript(
-      (productIds) => {
-        // This code runs INSIDE the browser, not in Node
-        localStorage.setItem("cart-contents", JSON.stringify(productIds));
-      },
-      [4, 0],
-    );
+    await this.page.addInitScript((ids) => {
+      // This code runs INSIDE the browser, not in Node
+      localStorage.setItem("cart-contents", JSON.stringify(ids));
+    }, productIds);
   }
 }

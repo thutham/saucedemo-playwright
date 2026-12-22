@@ -41,4 +41,20 @@ test.describe("Cart", () => {
     await expect(page).toHaveURL(/inventory\.html/);
     await expect(inventoryPage.title).toHaveText("Products");
   });
+  test("should correct total price", async ({
+    inventoryPage,
+    cartPage,
+  }) => {
+    await inventoryPage.addToCart(PRODUCTS.backpack);
+    await inventoryPage.addToCart(PRODUCTS.bikeLight);
+    await expect(inventoryPage.cartBadge).toHaveText("2");
+    const expectedTotalPrice =
+      (await inventoryPage.getPriceOf(PRODUCTS.backpack)) +
+      (await inventoryPage.getPriceOf(PRODUCTS.bikeLight));
+    await inventoryPage.goToCart();
+    const actualTotalPrice = await cartPage.getTotal();
+    await expect(expectedTotalPrice).toBeCloseTo(actualTotalPrice);
+
+
+  });
 });
