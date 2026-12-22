@@ -36,5 +36,14 @@ export default defineConfig({
       },
       dependencies: ["setup"],
     },
+    {
+      name: "api",
+      testDir: "./api",
+      use: {
+        baseURL: "https://restful-booker.herokuapp.com",
+        // This API only answers JSON if we ask for it explicitly
+        extraHTTPHeaders: { Accept: "application/json" },
+      },
+    },
   ],
 });
