@@ -32,7 +32,7 @@ export class BookingApi {
   }
   async remove(id: number, token?: string): Promise<APIResponse> {
     return await this.request.delete(`/booking/${id}`, {
-      headers: token ? { Cookie: `token=${token}` },
+      headers: token ? { Cookie: `token=${token}` }:{}
     });
   }
 }
