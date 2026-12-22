@@ -7,7 +7,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI, // fail on CI if a test.only is left behind
   retries: process.env.CI ? 1 : 0, // retry once on CI
-  reporter: [["list"], ["html", { open: "never" }]],
+  // On CI: "github" shows errors right in the PR; locally: "list" prints each test in the terminal
+  reporter: process.env.CI
+    ? [["github"], ["html", { open: "never" }]]
+    : [["list"], ["html", { open: "never" }]],
 
   use: {
     baseURL: "https://www.saucedemo.com",
