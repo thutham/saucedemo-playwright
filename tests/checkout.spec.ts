@@ -38,10 +38,10 @@ test.describe("Checkout", () => {
 });
 
 test.describe("Checkout form validation", () => {
-  test.beforeEach(async ({ inventoryPage, cartPage }) => {
-    await inventoryPage.open();
-    await inventoryPage.addToCart(PRODUCTS.backpack);
-    await inventoryPage.goToCart();
+  test.beforeEach(async ({ cartPage }) => {
+    // Setup only: put 1 product in the cart via localStorage, then go to checkout
+    await cartPage.seedCart([PRODUCT_IDS.backpack]);
+    await cartPage.open();
     await cartPage.checkout();
   });
 
