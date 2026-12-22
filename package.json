@@ -8,7 +8,6 @@
     "test:chromium": "playwright test --project=chromium",
     "test:api": "playwright test --project=api",
     "test:ui": "playwright test --ui",
-    "test:api": "playwright test --project=api",
     "test:headed": "playwright test --headed",
     "report": "playwright show-report",
     "typecheck": "tsc --noEmit"
